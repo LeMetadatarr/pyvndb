@@ -1,0 +1,326 @@
+{
+ "more": false,
+ "results": [
+  {
+   "age": 18,
+   "aliases": [
+    "Hououin Kyouma",
+    "Okabe Rintaro",
+    "Okarin",
+    "オカリン",
+    "鳳凰院 凶真"
+   ],
+   "birthday": [
+    12,
+    14
+   ],
+   "blood_type": "a",
+   "bust": null,
+   "cup": null,
+   "description": "Rintarou is an eccentric individual, a self-proclaimed mad scientist and often refers to himself under the alias of Hououin Kyouma, which is also the name he uses to introduce himself to other people. [url=/c6491]Mayuri[/url] and [url=/c6493]Daru[/url] refer to him by the nickname Okarin, a portmanteau of his surname and given name. He is the founder of what he calls the \"Future Gadget Laboratory\" in Akihabara where he spends most of his time. Rintarou gives off the appearance of being delusional and paranoid, frequently referring to the \"organization\" that is after him, talking to himself on his phone, and engaging in fits of maniacal laughter. Most of the time he takes on a fairly arrogant personality. He is usually seen wearing a lab coat. [spoiler]As he experiments with time travel, he learns that he is the only one who possesses the ability to determine changes between different timelines, which he dubs \"Reading Steiner\".[/spoiler] The character is 18 years old and a first year student at Tokyo Denki University.\n\nModified from [url=http://en.wikipedia.org/wiki/Steins;Gate]Wikipedia[/url].",
+   "height": 177,
+   "hips": null,
+   "id": "c6498",
+   "image": {
+    "url": "https://t.vndb.org/ch/29/10729.jpg"
+   },
+   "name": "Okabe Rintarou",
+   "original": "岡部 倫太郎",
+   "sex": [
+    "m",
+    "m"
+   ],
+   "traits": [
+    {
+     "id": "i4",
+     "name": "Black",
+     "spoiler": 0
+    },
+    {
+     "id": "i29",
+     "name": "Short",
+     "spoiler": 0
+    },
+    {
+     "id": "i55",
+     "name": "Slim",
+     "spoiler": 0
+    },
+    {
+     "id": "i59",
+     "name": "Pale",
+     "spoiler": 0
+    },
+    {
+     "id": "i66",
+     "name": "Trousers",
+     "spoiler": 0
+    },
+    {
+     "id": "i113",
+     "name": "Hazel",
+     "spoiler": 0
+    },
+    {
+     "id": "i119",
+     "name": "Young-adult",
+     "spoiler": 0
+    },
+    {
+     "id": "i162",
+     "name": "T-shirt",
+     "spoiler": 0
+    },
+    {
+     "id": "i227",
+     "name": "Ore",
+     "spoiler": 0
+    },
+    {
+     "id": "i239",
+     "name": "Pretending",
+     "spoiler": 0
+    },
+    {
+     "id": "i267",
+     "name": "Accident",
+     "spoiler": 0
+    },
+    {
+     "id": "i274",
+     "name": "Insanity",
+     "spoiler": 2
+    },
+    {
+     "id": "i313",
+     "name": "Friend",
+     "spoiler": 0
+    },
+    {
+     "id": "i314",
+     "name": "Childhood Friend",
+     "spoiler": 0
+    },
+    {
+     "id": "i361",
+     "name": "Scientist",
+     "spoiler": 0
+    },
+    {
+     "id": "i406",
+     "name": "Teasing",
+     "spoiler": 0
+    },
+    {
+     "id": "i417",
+     "name": "Manslaughter",
+     "spoiler": 2
+    },
+    {
+     "id": "i420",
+     "name": "Injury",
+     "spoiler": 1
+    },
+    {
+     "id": "i449",
+     "name": "Belt",
+     "spoiler": 0
+    },
+    {
+     "id": "i472",
+     "name": "Poor",
+     "spoiler": 0
+    },
+    {
+     "id": "i478",
+     "name": "Mobile Phone",
+     "spoiler": 0
+    },
+    {
+     "id": "i489",
+     "name": "University Student",
+     "spoiler": 0
+    },
+    {
+     "id": "i497",
+     "name": "Lab Coat",
+     "spoiler": 0
+    },
+    {
+     "id": "i515",
+     "name": "Kind",
+     "spoiler": 1
+    },
+    {
+     "id": "i588",
+     "name": "Made-up Words",
+     "spoiler": 0
+    },
+    {
+     "id": "i619",
+     "name": "Unarmed Fighting",
+     "spoiler": 2
+    },
+    {
+     "id": "i632",
+     "name": "Assault",
+     "spoiler": 2
+    },
+    {
+     "id": "i663",
+     "name": "Strange",
+     "spoiler": 0
+    },
+    {
+     "id": "i696",
+     "name": "Time Travel",
+     "spoiler": 2
+    },
+    {
+     "id": "i697",
+     "name": "Time Loop",
+     "spoiler": 2
+    },
+    {
+     "id": "i711",
+     "name": "Dimensional Travel",
+     "spoiler": 2
+    },
+    {
+     "id": "i716",
+     "name": "Smart",
+     "spoiler": 0
+    },
+    {
+     "id": "i725",
+     "name": "Protective",
+     "spoiler": 1
+    },
+    {
+     "id": "i759",
+     "name": "Psychological Trauma",
+     "spoiler": 2
+    },
+    {
+     "id": "i818",
+     "name": "Loyal",
+     "spoiler": 0
+    },
+    {
+     "id": "i872",
+     "name": "Rebellion",
+     "spoiler": 2
+    },
+    {
+     "id": "i901",
+     "name": "Stubble",
+     "spoiler": 0
+    },
+    {
+     "id": "i922",
+     "name": "Hosome",
+     "spoiler": 0
+    },
+    {
+     "id": "i1009",
+     "name": "Not Sexually Involved",
+     "spoiler": 0
+    },
+    {
+     "id": "i1090",
+     "name": "No Bangs",
+     "spoiler": 0
+    },
+    {
+     "id": "i1156",
+     "name": "Chuunibyou",
+     "spoiler": 0
+    },
+    {
+     "id": "i1159",
+     "name": "Curious",
+     "spoiler": 0
+    },
+    {
+     "id": "i1285",
+     "name": "Shaggy",
+     "spoiler": 0
+    },
+    {
+     "id": "i1319",
+     "name": "Slippers",
+     "spoiler": 0
+    },
+    {
+     "id": "i1351",
+     "name": "Pen",
+     "spoiler": 0
+    },
+    {
+     "id": "i1483",
+     "name": "Researcher",
+     "spoiler": 0
+    },
+    {
+     "id": "i1504",
+     "name": "Ambitious",
+     "spoiler": 0
+    },
+    {
+     "id": "i1572",
+     "name": "Slicked Back",
+     "spoiler": 0
+    },
+    {
+     "id": "i2014",
+     "name": "Inventor",
+     "spoiler": 0
+    },
+    {
+     "id": "i3345",
+     "name": "Delusion",
+     "spoiler": 2
+    }
+   ],
+   "vns": [
+    {
+     "id": "v2002",
+     "role": "main",
+     "title": "STEINS;GATE"
+    },
+    {
+     "id": "v6618",
+     "role": "main",
+     "title": "STEINS;GATE Hiyoku Renri no Darling"
+    },
+    {
+     "id": "v9887",
+     "role": "main",
+     "title": "STEINS;GATE: Hen'i Kuukan no Octet"
+    },
+    {
+     "id": "v11660",
+     "role": "primary",
+     "title": "STEINS;GATE: Senkei Kousoku no Phenogram"
+    },
+    {
+     "id": "v21281",
+     "role": "appears",
+     "title": "ROBOTICS;NOTES DaSH"
+    },
+    {
+     "id": "v23221",
+     "role": "main",
+     "title": "FamicolleADV STEINS;GATE"
+    },
+    {
+     "id": "v37274",
+     "role": "appears",
+     "title": "Tokyo NECRO: SUICIDE MISSION"
+    }
+   ],
+   "waist": null,
+   "weight": 59
+  }
+ ]
+}

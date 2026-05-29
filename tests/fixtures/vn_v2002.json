@@ -1,0 +1,719 @@
+{
+ "more": false,
+ "results": [
+  {
+   "aliases": [
+    "シュタインズ・ゲート",
+    "シュタゲ",
+    "S;G",
+    "Science Adventure Series #2",
+    "Shutage",
+    "斯坦因之门",
+    "石头门"
+   ],
+   "alttitle": null,
+   "description": "[b]-Decide The Fate Of All Mankind-[/b]\nCAN YOU CHANGE THE COURSE OF FATE?\nAND SAVE THE ONES CLOSEST TO YOU?\n\nSteins;Gate follows a rag-tag band of tech-savvy young students who discover the means of changing the past via mail, using a modified microwave. Their experiments into how far they can go with their discovery begin to spiral out of control as they become entangled in a conspiracy surrounding SERN, the organisation behind the Large Hadron Collider, and John Titor who claims to be from a dystopian future.\n\n[From [url=https://store.steampowered.com/app/412830/]Steam[/url]]",
+   "developers": [
+    {
+     "id": "p42",
+     "name": "NITRO PLUS"
+    },
+    {
+     "id": "p146",
+     "name": "MAGES."
+    },
+    {
+     "id": "p6307",
+     "name": "MAGES. Inc."
+    }
+   ],
+   "devstatus": 0,
+   "id": "v2002",
+   "image": {
+    "url": "https://t.vndb.org/cv/19/77819.jpg"
+   },
+   "languages": [
+    "cs",
+    "de",
+    "en",
+    "es",
+    "hu",
+    "it",
+    "ja",
+    "ko",
+    "pl",
+    "pt-br",
+    "ru",
+    "tr",
+    "vi",
+    "zh-Hans",
+    "zh-Hant"
+   ],
+   "length": 4,
+   "length_minutes": 2625,
+   "olang": "ja",
+   "platforms": [
+    "win",
+    "ios",
+    "and",
+    "psp",
+    "ps3",
+    "ps4",
+    "psv",
+    "swi",
+    "xb3"
+   ],
+   "rating": 90.2,
+   "released": "2009-10-15",
+   "tags": [
+    {
+     "id": "g32",
+     "name": "ADV",
+     "rating": 2.60162591934204,
+     "spoiler": 0
+    },
+    {
+     "id": "g44",
+     "name": "Pistol Combat",
+     "rating": 0.666666686534882,
+     "spoiler": 2
+    },
+    {
+     "id": "g96",
+     "name": "Romance",
+     "rating": 1.91087341308594,
+     "spoiler": 0
+    },
+    {
+     "id": "g105",
+     "name": "Science Fiction",
+     "rating": 2.62153840065002,
+     "spoiler": 0
+    },
+    {
+     "id": "g106",
+     "name": "Hard Science Fiction",
+     "rating": 2.1824324131012,
+     "spoiler": 0
+    },
+    {
+     "id": "g112",
+     "name": "Maid Heroine",
+     "rating": 1.61038959026337,
+     "spoiler": 0
+    },
+    {
+     "id": "g115",
+     "name": "Miko Heroine",
+     "rating": 1.61583578586578,
+     "spoiler": 1
+    },
+    {
+     "id": "g135",
+     "name": "Protagonist with Voice Acting",
+     "rating": 2.72222232818604,
+     "spoiler": 0
+    },
+    {
+     "id": "g137",
+     "name": "Adult Protagonist",
+     "rating": 1.34343433380127,
+     "spoiler": 0
+    },
+    {
+     "id": "g147",
+     "name": "Drama",
+     "rating": 2.33831667900085,
+     "spoiler": 0
+    },
+    {
+     "id": "g160",
+     "name": "Bloody Scenes",
+     "rating": 1.81616830825806,
+     "spoiler": 1
+    },
+    {
+     "id": "g168",
+     "name": "Life and Death Drama",
+     "rating": 2.70454549789429,
+     "spoiler": 1
+    },
+    {
+     "id": "g170",
+     "name": "Suicide",
+     "rating": 2.25,
+     "spoiler": 2
+    },
+    {
+     "id": "g172",
+     "name": "Father Support Character",
+     "rating": 1.28571426868439,
+     "spoiler": 1
+    },
+    {
+     "id": "g181",
+     "name": "One True End",
+     "rating": 2.88000011444092,
+     "spoiler": 0
+    },
+    {
+     "id": "g188",
+     "name": "Otaku Heroine",
+     "rating": 2.22580647468567,
+     "spoiler": 0
+    },
+    {
+     "id": "g190",
+     "name": "Airhead Heroine",
+     "rating": 2.61538457870483,
+     "spoiler": 0
+    },
+    {
+     "id": "g191",
+     "name": "Heroine with Glasses",
+     "rating": 1.39318883419037,
+     "spoiler": 0
+    },
+    {
+     "id": "g201",
+     "name": "Protagonist's Childhood Friend as a Heroine",
+     "rating": 2.58823537826538,
+     "spoiler": 0
+    },
+    {
+     "id": "g246",
+     "name": "Brief Branches Only",
+     "rating": 1.55428576469421,
+     "spoiler": 0
+    },
+    {
+     "id": "g249",
+     "name": "Time Travel",
+     "rating": 2.98387098312378,
+     "spoiler": 1
+    },
+    {
+     "id": "g250",
+     "name": "Alternate Dimensions",
+     "rating": 2.64705872535706,
+     "spoiler": 1
+    },
+    {
+     "id": "g321",
+     "name": "Intrigue",
+     "rating": 0.916666686534882,
+     "spoiler": 1
+    },
+    {
+     "id": "g324",
+     "name": "Suspense",
+     "rating": 2.87878799438477,
+     "spoiler": 0
+    },
+    {
+     "id": "g359",
+     "name": "Sex Change",
+     "rating": 1.89189183712006,
+     "spoiler": 2
+    },
+    {
+     "id": "g388",
+     "name": "Trap Heroine",
+     "rating": 1.90849673748016,
+     "spoiler": 0
+    },
+    {
+     "id": "g470",
+     "name": "Modern Day Tokyo",
+     "rating": 2.24244832992554,
+     "spoiler": 0
+    },
+    {
+     "id": "g506",
+     "name": "Gender Bending",
+     "rating": 1.86111116409302,
+     "spoiler": 1
+    },
+    {
+     "id": "g543",
+     "name": "Hacking",
+     "rating": 2.26829266548157,
+     "spoiler": 1
+    },
+    {
+     "id": "g596",
+     "name": "Nakige",
+     "rating": 1.36204147338867,
+     "spoiler": 0
+    },
+    {
+     "id": "g602",
+     "name": "Tsundere Heroine",
+     "rating": 2.64864873886108,
+     "spoiler": 0
+    },
+    {
+     "id": "g683",
+     "name": "Infodumping",
+     "rating": 2.10256409645081,
+     "spoiler": 0
+    },
+    {
+     "id": "g692",
+     "name": "Proactive Protagonist",
+     "rating": 2.59375,
+     "spoiler": 0
+    },
+    {
+     "id": "g717",
+     "name": "Modern Day Akihabara",
+     "rating": 2.79591846466064,
+     "spoiler": 0
+    },
+    {
+     "id": "g728",
+     "name": "Protagonist with a Face",
+     "rating": 2.53999996185303,
+     "spoiler": 0
+    },
+    {
+     "id": "g773",
+     "name": "Conspiracy",
+     "rating": 2.84999990463257,
+     "spoiler": 1
+    },
+    {
+     "id": "g783",
+     "name": "Cosplay",
+     "rating": 0.973630845546722,
+     "spoiler": 0
+    },
+    {
+     "id": "g789",
+     "name": "Thriller",
+     "rating": 2.71052622795105,
+     "spoiler": 0
+    },
+    {
+     "id": "g812",
+     "name": "Scientist Heroine",
+     "rating": 2.71428561210632,
+     "spoiler": 0
+    },
+    {
+     "id": "g873",
+     "name": "Desperation",
+     "rating": 2.84999990463257,
+     "spoiler": 1
+    },
+    {
+     "id": "g1054",
+     "name": "Mad Scientist Support Character",
+     "rating": 1.65412187576294,
+     "spoiler": 0
+    },
+    {
+     "id": "g1195",
+     "name": "Destiny",
+     "rating": 2.02991461753845,
+     "spoiler": 1
+    },
+    {
+     "id": "g1234",
+     "name": "Unlockable Choices",
+     "rating": 1.22222220897675,
+     "spoiler": 0
+    },
+    {
+     "id": "g1265",
+     "name": "Sacrifice",
+     "rating": 2.16666674613953,
+     "spoiler": 2
+    },
+    {
+     "id": "g1288",
+     "name": "Perverted Friend",
+     "rating": 1.97619044780731,
+     "spoiler": 0
+    },
+    {
+     "id": "g1343",
+     "name": "Homicide",
+     "rating": 2.40000009536743,
+     "spoiler": 1
+    },
+    {
+     "id": "g1390",
+     "name": "Future Forecasting",
+     "rating": 2.39114117622375,
+     "spoiler": 2
+    },
+    {
+     "id": "g1407",
+     "name": "Internet",
+     "rating": 2.40625,
+     "spoiler": 0
+    },
+    {
+     "id": "g1466",
+     "name": "Inventor Heroine",
+     "rating": 2.69696974754333,
+     "spoiler": 0
+    },
+    {
+     "id": "g1474",
+     "name": "Ending List",
+     "rating": 2.42424249649048,
+     "spoiler": 0
+    },
+    {
+     "id": "g1602",
+     "name": "Heroine with Spats",
+     "rating": 2.2380952835083,
+     "spoiler": 0
+    },
+    {
+     "id": "g1628",
+     "name": "Chuunibyou Protagonist",
+     "rating": 2.9111111164093,
+     "spoiler": 0
+    },
+    {
+     "id": "g1789",
+     "name": "Paranoia",
+     "rating": 2.31159424781799,
+     "spoiler": 1
+    },
+    {
+     "id": "g1800",
+     "name": "Part-time Job",
+     "rating": 0.707070708274841,
+     "spoiler": 0
+    },
+    {
+     "id": "g2147",
+     "name": "Unavoidable Heroine Death",
+     "rating": 1.73333334922791,
+     "spoiler": 2
+    },
+    {
+     "id": "g2411",
+     "name": "100% Completion Bonus",
+     "rating": 1.29999995231628,
+     "spoiler": 0
+    },
+    {
+     "id": "g2849",
+     "name": "Ladder Structure",
+     "rating": 2.42647051811218,
+     "spoiler": 0
+    },
+    {
+     "id": "g2997",
+     "name": "Heisei Era",
+     "rating": 2.16666674613953,
+     "spoiler": 0
+    },
+    {
+     "id": "g3397",
+     "name": "2010s",
+     "rating": 2.125,
+     "spoiler": 0
+    },
+    {
+     "id": "g3959",
+     "name": "Maid Cosplay",
+     "rating": 2,
+     "spoiler": 0
+    },
+    {
+     "id": "g1185",
+     "name": "University Student Protagonist",
+     "rating": 2.15000009536743,
+     "spoiler": 0
+    },
+    {
+     "id": "g598",
+     "name": "Episodic Story",
+     "rating": 2.19607853889465,
+     "spoiler": 0
+    },
+    {
+     "id": "g851",
+     "name": "Insert Songs",
+     "rating": 2.30423283576965,
+     "spoiler": 0
+    },
+    {
+     "id": "g1246",
+     "name": "Built-in Encyclopedia",
+     "rating": 2.71464657783508,
+     "spoiler": 0
+    },
+    {
+     "id": "g2466",
+     "name": "Unlockable Gallery",
+     "rating": 1.625,
+     "spoiler": 0
+    },
+    {
+     "id": "g148",
+     "name": "Multiple Endings",
+     "rating": 2.48917746543884,
+     "spoiler": 0
+    },
+    {
+     "id": "g1005",
+     "name": "Date Display",
+     "rating": 2.65000009536743,
+     "spoiler": 0
+    },
+    {
+     "id": "g349",
+     "name": "Time Loop",
+     "rating": 2.61074185371399,
+     "spoiler": 1
+    },
+    {
+     "id": "g19",
+     "name": "Mystery",
+     "rating": 2.30752682685852,
+     "spoiler": 0
+    },
+    {
+     "id": "g133",
+     "name": "Male Protagonist",
+     "rating": 2.79069757461548,
+     "spoiler": 0
+    },
+    {
+     "id": "g2016",
+     "name": "Achievements",
+     "rating": 2.26434779167175,
+     "spoiler": 0
+    },
+    {
+     "id": "g606",
+     "name": "Branching Plot",
+     "rating": 1.76282048225403,
+     "spoiler": 0
+    },
+    {
+     "id": "g811",
+     "name": "Group of Friends",
+     "rating": 2.75,
+     "spoiler": 0
+    },
+    {
+     "id": "g465",
+     "name": "Adult Heroine",
+     "rating": 2.5,
+     "spoiler": 0
+    },
+    {
+     "id": "g108",
+     "name": "Genius Heroine",
+     "rating": 2.70454549789429,
+     "spoiler": 0
+    },
+    {
+     "id": "g447",
+     "name": "Customization",
+     "rating": 1.33333337306976,
+     "spoiler": 0
+    },
+    {
+     "id": "g104",
+     "name": "Comedy",
+     "rating": 1.94444441795349,
+     "spoiler": 0
+    },
+    {
+     "id": "g186",
+     "name": "Ojousama Heroine",
+     "rating": 1.63555550575256,
+     "spoiler": 1
+    },
+    {
+     "id": "g544",
+     "name": "Student Protagonist",
+     "rating": 1.63392853736877,
+     "spoiler": 0
+    },
+    {
+     "id": "g275",
+     "name": "Protagonist's Rival as a Heroine",
+     "rating": 1.72500002384186,
+     "spoiler": 0
+    },
+    {
+     "id": "g459",
+     "name": "Unlockable Routes",
+     "rating": 1.07142853736877,
+     "spoiler": 0
+    },
+    {
+     "id": "g235",
+     "name": "No Sexual Content",
+     "rating": 2.55604887008667,
+     "spoiler": 0
+    },
+    {
+     "id": "g829",
+     "name": "Waitress Heroine",
+     "rating": 2,
+     "spoiler": 0
+    },
+    {
+     "id": "g258",
+     "name": "Shy Heroine",
+     "rating": 2.20000004768372,
+     "spoiler": 0
+    },
+    {
+     "id": "g868",
+     "name": "Playtime Counter",
+     "rating": 2.0326087474823,
+     "spoiler": 0
+    },
+    {
+     "id": "g473",
+     "name": "Nekomimi Heroine",
+     "rating": 2.23333334922791,
+     "spoiler": 0
+    },
+    {
+     "id": "g2452",
+     "name": "Music Recollection",
+     "rating": 1.5,
+     "spoiler": 0
+    },
+    {
+     "id": "g1564",
+     "name": "Lip Sync",
+     "rating": 2.54655861854553,
+     "spoiler": 0
+    },
+    {
+     "id": "g153",
+     "name": "Murder Mystery",
+     "rating": 0.5,
+     "spoiler": 2
+    },
+    {
+     "id": "g331",
+     "name": "Catgirl Heroine",
+     "rating": 1.00668692588806,
+     "spoiler": 0
+    },
+    {
+     "id": "g848",
+     "name": "Death of Heroine",
+     "rating": 2.67694306373596,
+     "spoiler": 2
+    },
+    {
+     "id": "g1471",
+     "name": "Blind Choices",
+     "rating": 3,
+     "spoiler": 0
+    },
+    {
+     "id": "g3775",
+     "name": "Interactive Display Devices",
+     "rating": 2,
+     "spoiler": 0
+    },
+    {
+     "id": "g855",
+     "name": "Heroine with Shorts",
+     "rating": 2.33333325386047,
+     "spoiler": 0
+    },
+    {
+     "id": "g860",
+     "name": "Heroine with Tights",
+     "rating": 2.33333325386047,
+     "spoiler": 0
+    },
+    {
+     "id": "g1335",
+     "name": "Central Heroine",
+     "rating": 2.44669365882874,
+     "spoiler": 0
+    },
+    {
+     "id": "g1464",
+     "name": "Child Support Character",
+     "rating": 1.95454549789429,
+     "spoiler": 0
+    },
+    {
+     "id": "g1600",
+     "name": "Comic Convention",
+     "rating": 1.57142853736877,
+     "spoiler": 0
+    },
+    {
+     "id": "g1629",
+     "name": "Chuunibyou Heroine",
+     "rating": 1.99507391452789,
+     "spoiler": 0
+    },
+    {
+     "id": "g2086",
+     "name": "Drastic Character Development (positive)",
+     "rating": 1.39999997615814,
+     "spoiler": 2
+    },
+    {
+     "id": "g760",
+     "name": "Summer",
+     "rating": 2.16666674613953,
+     "spoiler": 0
+    },
+    {
+     "id": "g831",
+     "name": "Scientist Protagonist",
+     "rating": 2.41741752624512,
+     "spoiler": 0
+    },
+    {
+     "id": "g1342",
+     "name": "Otaku Friend",
+     "rating": 2.4761905670166,
+     "spoiler": 0
+    }
+   ],
+   "title": "STEINS;GATE",
+   "titles": [
+    {
+     "lang": "en",
+     "official": true,
+     "title": "Steins;Gate"
+    },
+    {
+     "lang": "ja",
+     "official": true,
+     "title": "STEINS;GATE"
+    },
+    {
+     "lang": "ko",
+     "official": false,
+     "title": "슈타인즈 게이트"
+    },
+    {
+     "lang": "zh-Hans",
+     "official": true,
+     "title": "命运石之门"
+    },
+    {
+     "lang": "zh-Hant",
+     "official": true,
+     "title": "命運石之門"
+    }
+   ],
+   "votecount": 16227
+  }
+ ]
+}
