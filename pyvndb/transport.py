@@ -29,12 +29,12 @@ _HEADERS = {
 
 _session: Optional[Any] = None
 _last_request: float = 0.0
-_min_delay: float = 0.5
+_min_delay: float = 10.0
 _force_requests: bool = False
 
 
 def set_delay(seconds: float) -> None:
-    """Set the minimum delay between HTTP requests (default: 0.5 s)."""
+    """Set the minimum delay between HTTP requests (default: 10.0 s)."""
     global _min_delay
     _min_delay = max(0.0, seconds)
 
