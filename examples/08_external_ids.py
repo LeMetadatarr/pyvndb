@@ -1,4 +1,4 @@
-"""Convert models into metadatarr ExternalIds.extra dicts (canonical vndb_id)."""
+"""Convert models into external-id dicts (canonical vndb_id anchor)."""
 import json
 
 import pyvndb

@@ -3,8 +3,7 @@
 Python client for the **VNDB** (Visual Novel Database) **kana** public JSON API
 at `https://api.vndb.org/kana/`. No API key is needed for read access. Covers
 the three core entities — visual novels, characters, and producers — returning
-typed dataclasses, with `ExternalIds.extra` converters for the metadatarr
-pipeline and Hugging Face dataset exporters.
+typed dataclasses, external-id converters, and Hugging Face dataset exporters.
 
 ## Install
 
@@ -42,7 +41,7 @@ hits = pyvndb.vn.query(
 for c in pyvndb.characters_of_vn("v2002", max_items=50):
     print(c.id, c.name)
 
-# metadatarr extra (canonical vndb_id anchor)
+# External ids (canonical vndb_id anchor)
 extra = pyvndb.vn_to_extra(vn)
 
 # Dataset export (configs: vn / characters / producers)
@@ -60,7 +59,7 @@ pyvndb.export_jsonl(list(pyvndb.iter_vns(filters=["lang", "=", "en"])), "vn.json
 ## Docs
 
 See [`docs/`](docs/README.md): quickstart, entities, filters, pagination,
-metadatarr, dataset. Runnable scripts in [`examples/`](examples).
+external ids, dataset. Runnable scripts in [`examples/`](examples).
 
 ## Bulk data
 

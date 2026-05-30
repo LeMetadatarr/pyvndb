@@ -15,7 +15,7 @@ client, not an HTML scraper.
   envelope, and sub-models `Title`, `Tag`, `Trait`, `VNRef`, `ProducerRef`.
 - `pyvndb/vn.py`, `character.py`, `producer.py` — per-endpoint access
   (`search`, `query`, `get_*`, `find_*`, `iter_*`; plus `characters_of_vn`).
-- `pyvndb/ids.py` — `ExternalIds.extra` converters (`vn_to_extra`,
+- `pyvndb/ids.py` — external-id converters (`vn_to_extra`,
   `character_to_extra`, `producer_to_extra`) and `id_from_url` / `id_kind`.
 - `pyvndb/dataset.py` — three configs (`vn`, `characters`, `producers`),
   `export_jsonl` / `export_csv` / `to_row`.

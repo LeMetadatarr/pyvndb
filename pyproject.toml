@@ -9,6 +9,13 @@ description = "Python client for the VNDB (Visual Novel Database) kana public JS
 license = { text = "Apache-2.0" }
 authors = [{ name = "JarbasAi", email = "jarbasai@mailfence.com" }]
 requires-python = ">=3.8"
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Games/Entertainment",
+]
 dependencies = [
     "requests",
     "unblock_requests",
@@ -21,6 +28,8 @@ test = ["pytest"]
 
 [project.urls]
 Homepage = "https://github.com/TigreGotico/pyvndb"
+Source = "https://github.com/TigreGotico/pyvndb"
+Issues = "https://github.com/TigreGotico/pyvndb/issues"
 
 [tool.setuptools.dynamic]
 version = { attr = "pyvndb.version.__version__" }

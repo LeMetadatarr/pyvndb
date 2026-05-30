@@ -1,13 +1,14 @@
-"""Converter functions from pyvndb models to ``ExternalIds.extra`` dicts.
+"""Converter functions from pyvndb models to external-id dicts.
 
-VNDB is the **canonical visual-novel id source** for the metadatarr resolution
-graph. Every VNDB entity carries a stable prefixed id (``v``/``c``/``p`` for
-visual novels, characters, producers); the ``vndb_id`` key is the canonical
-anchor other VN sources cross-link against. These converters serialise pyvndb
-models into the mediavocab ``ExternalIds.extra`` key-space.
+VNDB is the **canonical visual-novel id source**. Every VNDB entity carries a
+stable prefixed id (``v``/``c``/``p`` for visual novels, characters, producers);
+the ``vndb_id`` key is the canonical anchor other VN sources cross-link against.
+These converters serialise pyvndb models into a flat ``str -> str`` dict of
+namespaced external IDs suitable for cross-referencing entities across data
+sources.
 
-Key namespaces
---------------
+Key namespaces (``vndb_id`` is always the canonical anchor key)
+-----------------------------------------------------------------
 VisualNovel:
     ``vndb_id``              — VNDB vn id (e.g. ``v2002``) — canonical
     ``vndb_url``
