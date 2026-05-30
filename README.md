@@ -9,11 +9,14 @@ typed dataclasses, external-id converters, and Hugging Face dataset exporters.
 
 ```bash
 pip install -e .            # editable, from a checkout
-pip install -e .[stealth]   # add curl-cffi browser impersonation
+pip install -e .[stealth]   # add curl-cffi for consistent TLS fingerprinting
 ```
 
-Dependencies: `requests`, `unblock_requests`. The transport prefers the org
-`CloudflareSession`, then falls back to `curl-cffi`, then plain `requests`.
+Dependencies: `requests`, `unblock_requests`. The transport uses the org
+`CloudflareSession` when available (consistent TLS behaviour across the client
+family), falls back to `curl-cffi`, then plain `requests`. The VNDB kana API
+is open and requires no special bypass — the transport stack is the same across
+all org clients for uniformity.
 
 ## Usage
 

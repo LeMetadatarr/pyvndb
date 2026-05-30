@@ -5,10 +5,11 @@ that requires no API key for read access. Queries are POSTed as JSON bodies of
 the shape ``{"filters": [...], "fields": "a,b.c", "results": N}`` to per-entity
 endpoints (``/vn``, ``/character``, ``/producer``, ``/release``).
 
-This module handles a single shared HTTP session, polite rate limiting, and an
-optional ``curl-cffi`` browser-impersonation fallback for environments where
-plain ``requests`` is blocked. The org transport (``unblock_requests``
-``CloudflareSession``) is preferred when installed.
+This module handles a single shared HTTP session and polite rate limiting.
+The org transport (``unblock_requests`` ``CloudflareSession``) is preferred
+when installed for consistent TLS behaviour across the org client family.
+``curl-cffi`` is an optional fallback; plain ``requests`` is the baseline.
+The VNDB kana API is open — no bot-protection bypass is needed or performed.
 """
 from __future__ import annotations
 

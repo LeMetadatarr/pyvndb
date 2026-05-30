@@ -7,12 +7,13 @@ JSON API at `https://api.vndb.org/kana/`. No API key is needed for read access.
 
 ```bash
 pip install -e .            # editable, from a checkout
-pip install -e .[stealth]   # add curl-cffi browser impersonation
+pip install -e .[stealth]   # add curl-cffi for consistent TLS fingerprinting
 ```
 
-Dependencies: `requests` and `unblock_requests` (the org HTTP transport). When
-`unblock_requests` is present, requests go through its `CloudflareSession`;
-otherwise the transport falls back to `curl-cffi`, then plain `requests`.
+Dependencies: `requests` and `unblock_requests` (the org HTTP transport). The
+transport uses `CloudflareSession` when available for consistent TLS behaviour
+across the org client family; otherwise falls back to `curl-cffi`, then plain
+`requests`. The VNDB kana API is open and requires no special bypass.
 
 ## First queries
 
