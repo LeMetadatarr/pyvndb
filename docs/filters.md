@@ -1,8 +1,7 @@
 # Filters
 
-The kana API expresses queries as nested-list filter expressions in the POST
-body. pyvndb passes these through verbatim via the `filters` argument of each
-module's `query` / `iter_*` function.
+The kana API expresses queries as nested-list filter expressions in the POST body.
+pyvndb passes these through verbatim with the `filters` argument of each module's `query` / `iter_*` function.
 
 ## Predicates
 
@@ -16,8 +15,7 @@ A simple predicate is `[field, operator, value]`:
 ["lang", "=", "en"]                  # has an English release
 ```
 
-`pyvndb` ships two convenience builders used internally and re-usable:
-`pyvndb._query.search_filter(term)` and `pyvndb._query.id_filter(id)`.
+`pyvndb` ships two convenience builders, used internally and re-usable: `pyvndb._query.search_filter(term)` and `pyvndb._query.id_filter(id)`.
 
 ## Compound filters
 
@@ -35,7 +33,7 @@ result = pyvndb.vn.query(filters=filters, sort="rating", reverse=True)
 
 ## Cross-entity references
 
-Some filters take a *nested filter* as their value to match a related entity:
+Some filters take a *nested filter* as their value, to match a related entity:
 
 ```python
 # VNs developed by producer p42
@@ -47,9 +45,10 @@ Some filters take a *nested filter* as their value to match a related entity:
 
 ## Sorting
 
-Pass `sort=` (endpoint-specific field, e.g. `searchrank`, `rating`, `released`,
-`title`) and `reverse=True` for descending order. The default `searchrank`
-orders by relevance for `search_*`.
+Pass `sort=` (an endpoint-specific field, for example `searchrank`, `rating`, `released`, `title`) and `reverse=True` for descending order.
+The default `searchrank` orders by relevance for `search_*`.
 
-See the upstream filter reference at <https://api.vndb.org/kana> for the full
-per-endpoint field and operator lists.
+See the upstream filter reference at [api.vndb.org/kana](https://api.vndb.org/kana) for the full per-endpoint field and operator lists.
+
+---
+[← Entities](entities.md) · [Home](README.md) · [Pagination →](pagination.md)

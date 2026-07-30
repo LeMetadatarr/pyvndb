@@ -1,9 +1,8 @@
 # pyvndb
 
-Python client for the **VNDB** (Visual Novel Database) **kana** public JSON API
-at `https://api.vndb.org/kana/`. No API key is needed for read access. Covers
-the three core entities — visual novels, characters, and producers — returning
-typed dataclasses, external-id converters, and Hugging Face dataset exporters.
+pyvndb is a Python client for the VNDB (Visual Novel Database) **kana** public JSON API at `https://api.vndb.org/kana/`.
+Read access needs no API key.
+It covers the three core entities (visual novels, characters, and producers) and returns typed dataclasses, external-id converters, and Hugging Face dataset exporters.
 
 ## Install
 
@@ -12,11 +11,10 @@ pip install -e .            # editable, from a checkout
 pip install -e .[stealth]   # add curl-cffi for consistent TLS fingerprinting
 ```
 
-Dependencies: `requests`, `unblock_requests`. The transport uses the org
-`CloudflareSession` when available (consistent TLS behaviour across the client
-family), falls back to `curl-cffi`, then plain `requests`. The VNDB kana API
-is open and requires no special bypass — the transport stack is the same across
-all org clients for uniformity.
+Dependencies: `requests` and `unblock_requests`.
+The transport uses the org `CloudflareSession` when available, for consistent TLS behavior across the client family.
+It falls back to `curl-cffi`, then to plain `requests`.
+The VNDB kana API is open and needs no special bypass, but the transport stack stays the same across all org clients for uniformity.
 
 ## Usage
 
@@ -61,13 +59,14 @@ pyvndb.export_jsonl(list(pyvndb.iter_vns(filters=["lang", "=", "en"])), "vn.json
 
 ## Docs
 
-See [`docs/`](docs/README.md): quickstart, entities, filters, pagination,
-external ids, dataset. Runnable scripts in [`examples/`](examples).
+See [`docs/`](docs/README.md) for the quickstart, entity field maps, filters, pagination, external ids, and dataset export.
+Runnable scripts are in [`examples/`](examples).
 
 ## Bulk data
 
-The live API is rate-limited. For whole-catalog work, VNDB publishes downloadable
-database dumps at <https://vndb.org/d14>; see [`docs/dataset.md`](docs/dataset.md).
+The live API is rate-limited.
+For whole-catalog work, VNDB publishes downloadable database dumps at [vndb.org/d14](https://vndb.org/d14).
+See [`docs/dataset.md`](docs/dataset.md).
 
 ## Tests
 
@@ -78,5 +77,6 @@ pytest -m live         # one live smoke test against the API
 
 ## License
 
-Apache-2.0. Database content is VNDB's under ODbL/CC terms (<https://vndb.org/d17>);
-this client stores metadata and image URLs only. See [`PROVENANCE.md`](PROVENANCE.md).
+Apache-2.0.
+Database content stays under VNDB's own [ODbL/CC terms](https://vndb.org/d17); this client stores only metadata and image URLs.
+See [`PROVENANCE.md`](PROVENANCE.md).

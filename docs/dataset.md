@@ -1,11 +1,9 @@
 # Dataset
 
-VNDB is a heavily-curated visual-novel catalog whose stable prefixed ids make it
-a natural join key for a Hugging Face publishable VN catalog. `pyvndb.dataset`
-flattens parsed records into one row each and writes JSONL / CSV.
+VNDB is a heavily-curated visual-novel catalog whose stable prefixed ids make it a natural join key for a Hugging Face publishable VN catalog.
+`pyvndb.dataset` flattens parsed records into one row each and writes JSONL / CSV.
 
-**Metadata only** — no media files are fetched or stored; rows carry text fields
-and image URLs.
+**Metadata only**: no media files are fetched or stored. Rows carry text fields and image URLs.
 
 ## Three configs
 
@@ -31,9 +29,9 @@ prods = list(pyvndb.iter_producers(filters=["type", "=", "co"], max_items=1000))
 pyvndb.export_jsonl(prods, "producers.jsonl", "producers")
 ```
 
-`export_jsonl(items, path, config)` and `export_csv(items, path, config)` both
-return the row count. List fields are `|`-joined so CSV stays flat; JSONL keeps
-the same string form, so the two outputs are row-identical.
+`export_jsonl(items, path, config)` and `export_csv(items, path, config)` both return the row count.
+List fields are `|`-joined so CSV stays flat.
+JSONL keeps the same string form, so the two outputs are row-identical.
 
 ## Columns
 
@@ -48,10 +46,12 @@ the same string form, so the two outputs are row-identical.
 
 ## Bulk alternative: database dumps
 
-The live API is rate-limited (~200 requests / 5 minutes). For a full mirror,
-VNDB publishes **database dumps** instead — a daily full PostgreSQL dump and
-lighter per-entity exports (votes, tags, traits) at <https://vndb.org/d14>. Load
-a dump into Postgres for bulk ingestion, then reuse this module's row builders
-(`vn_to_row`, `character_to_row`, `producer_to_row`) to reshape records into the
-same JSONL/CSV layout. The API client is the right tool for incremental updates
-and targeted lookups; the dumps are the right tool for whole-catalog exports.
+The live API is rate-limited (about 200 requests per 5 minutes).
+For a full mirror, VNDB publishes **database dumps** instead: a daily full PostgreSQL dump and lighter per-entity exports (votes, tags, traits) at [vndb.org/d14](https://vndb.org/d14).
+
+Load a dump into Postgres for bulk ingestion, then reuse this module's row builders (`vn_to_row`, `character_to_row`, `producer_to_row`) to reshape records into the same JSONL/CSV layout.
+The API client is the right tool for incremental updates and targeted lookups.
+The dumps are the right tool for whole-catalog exports.
+
+---
+[← External IDs](external_ids.md) · [Home](README.md)

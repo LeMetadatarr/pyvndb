@@ -1,7 +1,7 @@
 # Quickstart
 
-pyvndb is a Python client for the VNDB (Visual Novel Database) **kana** public
-JSON API at `https://api.vndb.org/kana/`. No API key is needed for read access.
+pyvndb is a Python client for the VNDB (Visual Novel Database) **kana** public JSON API at `https://api.vndb.org/kana/`.
+Read access needs no API key.
 
 ## Install
 
@@ -10,10 +10,10 @@ pip install -e .            # editable, from a checkout
 pip install -e .[stealth]   # add curl-cffi for consistent TLS fingerprinting
 ```
 
-Dependencies: `requests` and `unblock_requests` (the org HTTP transport). The
-transport uses `CloudflareSession` when available for consistent TLS behaviour
-across the org client family; otherwise falls back to `curl-cffi`, then plain
-`requests`. The VNDB kana API is open and requires no special bypass.
+Dependencies: `requests` and `unblock_requests` (the org HTTP transport).
+The transport uses `CloudflareSession` when available, for consistent TLS behavior across the org client family.
+Otherwise it falls back to `curl-cffi`, then to plain `requests`.
+The VNDB kana API is open and needs no special bypass.
 
 ## First queries
 
@@ -35,8 +35,7 @@ producer = pyvndb.get_producer("p42")
 
 ## The result envelope
 
-Every query returns a `QueryResult` wrapping the kana
-`{"results": [...], "more": bool, "count": int}` envelope:
+Every query returns a `QueryResult` that wraps the kana `{"results": [...], "more": bool, "count": int}` envelope.
 
 ```python
 result = pyvndb.search_vn("fate", results=10)
@@ -47,8 +46,8 @@ for vn in result:  # iterate the parsed VisualNovel records
     ...
 ```
 
-`find_vn` / `find_character` / `find_producer` return `None` instead of raising
-when an id has no match; `get_*` raise `RuntimeError`.
+`find_vn`, `find_character`, and `find_producer` return `None` instead of raising when an id has no match.
+`get_*` functions raise `RuntimeError` instead.
 
 ## Three entities, three endpoints
 
@@ -57,3 +56,6 @@ when an id has no match; `get_*` raise `RuntimeError`.
 | `VisualNovel` | `/vn` | `pyvndb.vn` | `v` |
 | `Character` | `/character` | `pyvndb.character` | `c` |
 | `Producer` | `/producer` | `pyvndb.producer` | `p` |
+
+---
+[Home](README.md) · [Entities →](entities.md)
