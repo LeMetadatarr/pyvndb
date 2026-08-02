@@ -27,9 +27,9 @@ stealth = ["curl-cffi"]
 test = ["pytest"]
 
 [project.urls]
-Homepage = "https://github.com/TigreGotico/pyvndb"
-Source = "https://github.com/TigreGotico/pyvndb"
-Issues = "https://github.com/TigreGotico/pyvndb/issues"
+Homepage = "https://github.com/LeMetadatarr/pyvndb"
+Source = "https://github.com/LeMetadatarr/pyvndb"
+Issues = "https://github.com/LeMetadatarr/pyvndb/issues"
 
 [tool.setuptools.dynamic]
 version = { attr = "pyvndb.version.__version__" }

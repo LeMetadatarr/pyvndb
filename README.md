@@ -75,6 +75,11 @@ pytest                 # offline, fixture-backed
 pytest -m live         # one live smoke test against the API
 ```
 
+## Related projects
+
+- [unblock_requests](https://github.com/LeMetadatarr/unblock_requests) — the `CloudflareSession` transport pyvndb prefers.
+- [anon_requests](https://github.com/LeMetadatarr/anon_requests) — IP-rotating transport, optional `anon` extra.
+
 ## License
 
 Apache-2.0.

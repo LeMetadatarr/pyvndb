@@ -42,7 +42,7 @@ print(res.count)   # total English VNs
 
 ## Throttling
 
-`pyvndb.set_delay(seconds)` sets the minimum gap between HTTP requests (default 0.5s).
+`pyvndb.set_delay(seconds)` sets the minimum gap between HTTP requests (default 10s).
 VNDB asks clients to stay under roughly 200 requests per 5 minutes.
 A delay of 1s keeps long `iter_*` runs comfortably within that limit.
 
