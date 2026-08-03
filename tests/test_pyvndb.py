@@ -8,11 +8,11 @@ from __future__ import annotations
 import json
 import os
 import tempfile
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 import pytest
 
-from pyvndb import _clean
+from pyvndb import _clean, transport
 from pyvndb.dataset import (
     CONFIGS,
     CHARACTER_COLUMNS,
@@ -322,6 +322,169 @@ class TestAccessMocked:
             from pyvndb.vn import iter_vns
             got = list(iter_vns(filters=None, max_items=1))
             assert len(got) == 1
+
+    def test_search_character(self, character_envelope):
+        with patch("pyvndb._query.transport.post_query", return_value=character_envelope):
+            from pyvndb.character import search
+            result = search("Okabe Rintarou")
+            assert result.results[0].id == "c6498"
+
+    def test_get_character(self, character_envelope):
+        with patch("pyvndb._query.transport.post_query", return_value=character_envelope):
+            from pyvndb.character import get_character
+            assert get_character("c6498").name == "Okabe Rintarou"
+
+    def test_get_character_not_found(self):
+        with patch("pyvndb._query.transport.post_query", return_value={"results": [], "more": False}):
+            from pyvndb.character import get_character, find_character
+            with pytest.raises(RuntimeError):
+                get_character("c999999")
+            assert find_character("c999999") is None
+
+    def test_characters_of_vn_paginates(self, character_record):
+        pages = [
+            {"results": [character_record], "more": True},
+            {"results": [character_record], "more": False},
+        ]
+        with patch("pyvndb._query.transport.post_query", side_effect=pages):
+            from pyvndb.character import characters_of_vn
+            got = list(characters_of_vn("v2002"))
+            assert len(got) == 2
+
+    def test_search_producer(self, producer_envelope):
+        with patch("pyvndb._query.transport.post_query", return_value=producer_envelope):
+            from pyvndb.producer import search
+            result = search("Nitroplus")
+            assert result.results[0].id == "p42"
+
+    def test_get_producer(self, producer_envelope):
+        with patch("pyvndb._query.transport.post_query", return_value=producer_envelope):
+            from pyvndb.producer import get_producer
+            assert get_producer("p42").name == "NITRO PLUS"
+
+    def test_get_producer_not_found(self):
+        with patch("pyvndb._query.transport.post_query", return_value={"results": [], "more": False}):
+            from pyvndb.producer import get_producer, find_producer
+            with pytest.raises(RuntimeError):
+                get_producer("p999999")
+            assert find_producer("p999999") is None
+
+    def test_iter_producers_max_items(self, producer_record):
+        pages = [{"results": [producer_record, producer_record], "more": True}]
+        with patch("pyvndb._query.transport.post_query", side_effect=pages):
+            from pyvndb.producer import iter_producers
+            got = list(iter_producers(max_items=1))
+            assert len(got) == 1
+
+
+# ---------------------------------------------------------------------------
+# Malformed / missing-field input — models must not raise on degenerate data
+# ---------------------------------------------------------------------------
+
+class TestMalformedInput:
+    def test_visual_novel_minimal_dict(self):
+        vn = VisualNovel.from_api({"id": "v1"})
+        assert vn.id == "v1"
+        assert vn.title == ""
+        assert vn.tags == []
+        assert vn.year is None
+        assert vn.length_label == ""
+        assert vn.devstatus_label == ""
+
+    def test_visual_novel_empty_dict(self):
+        vn = VisualNovel.from_api({})
+        assert vn.id == ""
+        assert vn.url == ""
+
+    def test_visual_novel_none_dict(self):
+        vn = VisualNovel.from_api(None)
+        assert vn.id == ""
+
+    def test_character_minimal_dict(self):
+        c = Character.from_api({"id": "c1"})
+        assert c.sex == []
+        assert c.apparent_sex is None
+        assert c.real_sex is None
+        assert c.birthday is None
+        assert c.vns == []
+        assert c.traits == []
+
+    def test_character_null_birthday(self):
+        c = Character.from_api({"id": "c1", "birthday": None})
+        assert c.birthday is None
+
+    def test_producer_minimal_dict(self):
+        p = Producer.from_api({"id": "p1"})
+        assert p.name == ""
+        assert p.type_label == ""
+        assert p.aliases == []
+
+    def test_dedupe_handles_falsy_and_whitespace(self):
+        assert _clean.dedupe(["", "  ", None]) == []
+
+    def test_export_jsonl_empty_items(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "empty.jsonl")
+            assert export_jsonl([], path, "vn") == 0
+            assert open(path, encoding="utf-8").read() == ""
+
+
+# ---------------------------------------------------------------------------
+# Transport — throttling and session plumbing, no real network
+# ---------------------------------------------------------------------------
+
+class TestTransport:
+    def teardown_method(self):
+        transport.reset_session()
+        transport.set_delay(10.0)
+        transport._force_requests = False
+
+    def test_set_delay_clamps_negative(self):
+        transport.set_delay(-5.0)
+        assert transport._min_delay == 0.0
+
+    def test_post_query_builds_url_and_returns_json(self):
+        fake_session = MagicMock()
+        fake_session.post.return_value.json.return_value = {"results": [], "more": False}
+        transport._session = fake_session
+        transport.set_delay(0.0)
+
+        out = transport.post_query("vn", {"fields": "id"})
+
+        assert out == {"results": [], "more": False}
+        called_url = fake_session.post.call_args.args[0]
+        assert called_url == "https://api.vndb.org/kana/vn"
+        fake_session.post.return_value.raise_for_status.assert_called_once()
+
+    def test_post_query_strips_leading_slash(self):
+        fake_session = MagicMock()
+        fake_session.post.return_value.json.return_value = {}
+        transport._session = fake_session
+        transport.set_delay(0.0)
+
+        transport.post_query("/character", {})
+
+        assert fake_session.post.call_args.args[0] == "https://api.vndb.org/kana/character"
+
+    def test_get_stats(self):
+        fake_session = MagicMock()
+        fake_session.get.return_value.json.return_value = {"vn": 100}
+        transport._session = fake_session
+        transport.set_delay(0.0)
+
+        assert transport.get_stats() == {"vn": 100}
+        fake_session.get.assert_called_once_with("https://api.vndb.org/kana/stats")
+
+    def test_reset_session_forces_rebuild(self):
+        transport._session = object()
+        transport.reset_session()
+        assert transport._session is None
+
+    def test_use_requests_resets_session_and_flag(self):
+        transport._session = object()
+        transport.use_requests(True)
+        assert transport._force_requests is True
+        assert transport._session is None
 
 
 # ---------------------------------------------------------------------------

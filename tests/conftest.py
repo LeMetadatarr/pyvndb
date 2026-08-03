@@ -36,3 +36,15 @@ def character_record() -> dict:
 def producer_record() -> dict:
     """Real ``/producer`` result dict for ``p42`` (NITRO PLUS)."""
     return _load("producer_p42.json")["results"][0]
+
+
+@pytest.fixture
+def character_envelope() -> dict:
+    """Real ``/character`` response envelope for ``c6498``."""
+    return _load("character_c6498.json")
+
+
+@pytest.fixture
+def producer_envelope() -> dict:
+    """Real ``/producer`` response envelope for ``p42``."""
+    return _load("producer_p42.json")
