@@ -40,7 +40,7 @@ A filter can hold another filter, to match a related entry: `["developer", "=", 
 
 ## Total count
 
-The API sends the total only on request. Pass `count=True` to a `query` call, then read `count`. The `search_*` calls cannot ask for it, and their `count` is 0 also when there are results ([issue 11](https://github.com/LeMetadatarr/pyvndb/issues/11)). Use `len(result)` and `result.more` there.
+The API sends the total only on request. Pass `count=True` to a `search_*` or `query` call, then read `count`. Without it, `count` is `None`, also when there are results. `len(result)` is the number of entries on the page.
 
 ---
 [← Read entries](client.md) · [Home](index.md) · [Next →](dataset.md)

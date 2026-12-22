@@ -32,15 +32,15 @@ Example Soft ja Company
 
 | Call | Returns |
 | :--- | :--- |
-| `search_vn(query, results=10, page=1)` | `QueryResult` of `VisualNovel`, best match first |
+| `search_vn(query, results=10, page=1, count=False)` | `QueryResult` of `VisualNovel`, best match first |
 | `search_character(query, ...)` | `QueryResult` of `Character` |
 | `search_producer(query, ...)` | `QueryResult` of `Producer` |
-| `get_vn(id)`, `get_character(id)`, `get_producer(id)` | One object. Raises `RuntimeError` when there is no entry |
+| `get_vn(id)`, `get_character(id)`, `get_producer(id)` | One object. Raises `pyvndb.NotFoundError` when there is no entry |
 | `find_vn(id)`, `find_character(id)`, `find_producer(id)` | One object, or `None` when there is no entry |
 | `characters_of_vn(id)` | Each character of one visual novel |
 | `get_stats()` | The entry counts of the database, as a dictionary |
 
-A page holds at most 100 entries. `QueryResult` has `results`, `more`, `count` and `as_dict`, and you can iterate it. See [Filters and pages](filters.md) for `count`.
+A page holds at most 100 entries. `QueryResult` has `results`, `more`, `count` and `as_dict`, and you can iterate it. `count` is `None` unless the call asks for it, so check it before you compare it. See [Total count](filters.md#total-count).
 
 Each call for an entry takes `fields`, a comma-separated field list of the API. A field that you leave out is empty in the object. The default list of each entry type is `DEFAULT_FIELDS` in `pyvndb.vn`, `pyvndb.character` and `pyvndb.producer`.
 
@@ -74,12 +74,13 @@ None
 
 | Error | Cause |
 | :--- | :--- |
-| `RuntimeError` | `get_*` found no entry, or `get_stats` got a bot challenge page |
+| `pyvndb.NotFoundError` | `get_*` found no entry. It is a subclass of `RuntimeError` |
+| `RuntimeError` | `get_stats` got a bot challenge page |
 | `requests.HTTPError` | HTTP status 400 or higher: 400 for a bad query or a bad identifier, 429 for too many requests |
-| `requests.ConnectionError` | Network failure. With `curl-cffi` installed, the class is `curl_cffi.requests.exceptions.ConnectionError`, which is not a subclass |
-| `ValueError` | A response that is not JSON |
+| `requests.ConnectionError`, `requests.Timeout` | Network failure, or no answer in time. With `curl-cffi` installed, the classes come from `curl_cffi.requests.exceptions` and are not subclasses of these |
+| `ValueError` | An answer that is not JSON, or does not have the form of a result |
 
-pyvndb does not retry. It sets no time limit on a request ([issue 12](https://github.com/LeMetadatarr/pyvndb/issues/12)). With `curl-cffi` installed, curl stops a request after 30 seconds.
+pyvndb does not retry. The time limit of a request is 30 seconds, in `pyvndb.transport.TIMEOUT`.
 
 ## Delay and session
 
