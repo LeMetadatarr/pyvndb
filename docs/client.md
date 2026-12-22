@@ -60,7 +60,7 @@ Each object has `id`, `url` and `as_dict`.
 
 ## No entry and errors
 
-An empty result means no match. A server error raises an exception, also from the `find_*` calls.
+An empty result means that the API found no match. A server error raises an exception, also from the `find_*` calls. An identifier of another type, such as `find_vn("c1")`, raises `requests.HTTPError` with status 400. A blank search query is not empty: it matches every entry.
 
 ```python
 import pyvndb
@@ -74,18 +74,18 @@ None
 
 | Error | Cause |
 | :--- | :--- |
-| `RuntimeError` | `get_*` found no entry |
+| `RuntimeError` | `get_*` found no entry, or `get_stats` got a bot challenge page |
 | `requests.HTTPError` | HTTP status 400 or higher: 400 for a bad query or a bad identifier, 429 for too many requests |
-| `requests.ConnectionError` | Network failure, without `curl-cffi` |
+| `requests.ConnectionError` | Network failure. With `curl-cffi` installed, the class is `curl_cffi.requests.exceptions.ConnectionError`, which is not a subclass |
 | `ValueError` | A response that is not JSON |
 
-pyvndb does not retry. It sets no time limit on a request ([issue 12](https://github.com/LeMetadatarr/pyvndb/issues/12)).
+pyvndb does not retry. It sets no time limit on a request ([issue 12](https://github.com/LeMetadatarr/pyvndb/issues/12)). With `curl-cffi` installed, curl stops a request after 30 seconds.
 
 ## Delay and session
 
 The default time between requests is 10 seconds. `set_delay(seconds)` changes it. `reset_session()` starts a new session, and `use_requests()` uses a plain `requests.Session`, for tests. There is no call to pass your own session.
 
-The session sends the `User-Agent` of a Firefox browser. It is an `unblock_requests` session, which is built on `requests`.
+The session sends the `User-Agent` of a Firefox browser. It is an `unblock_requests` session. The `stealth` extra installs `curl-cffi`, and the session then sends requests with it: `uv pip install --prerelease=allow ".[stealth]"`.
 
 ---
 [Home](index.md) · [Next →](filters.md)

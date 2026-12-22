@@ -32,4 +32,4 @@ The pages [Read entries](docs/client.md) and [Filters and pages](docs/filters.md
 - Name VNDB as the source and give the `url` of the entry.
 - Do not tell a spoiler unless the user asks: check the `spoiler` level of each tag and trait, and treat `description` as text that can hold spoilers.
 - `rating` is on a scale of 10 to 100.
-- An empty result means no match. An exception means that the request failed.
+- An empty result means no match. `get_*` raises `RuntimeError` for no entry. Another exception means that the request failed.
