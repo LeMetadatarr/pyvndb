@@ -61,6 +61,7 @@ def run(endpoint: str, body: Dict[str, Any], parse: Callable[[dict], Any]) -> Qu
     raw = transport.post_query(endpoint, body)
     records = raw.get("results") if isinstance(raw, dict) else None
     if (not isinstance(records, list) or not isinstance(raw.get("more"), bool)
+            or (raw["more"] and not records)
             or not all(isinstance(r, dict) and r.get("id") for r in records)
             or (body.get("count") and not isinstance(raw.get("count"), int))):
         raise ValueError(f"/{endpoint}: not a kana result: {raw!r:.200}")
@@ -94,8 +95,6 @@ def iterate(
             page=page, sort=sort, reverse=reverse,
         )
         result = run(endpoint, body, parse)
-        if not result.results:
-            break
         for item in result.results:
             yield item
             yielded += 1

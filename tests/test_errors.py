@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import time
 
 import pytest
 import requests
@@ -75,6 +76,27 @@ def test_link_markup_goes_and_the_label_stays(markup):
     assert _clean.strip_bbcode(markup) == "Name"
 
 
+@pytest.mark.parametrize("markup, text", [
+    ("[url=a][url=b]x[/url][/url]", "x"),
+    ("[url]x[/url]", "x"),
+    ("[URL=a]x[/URL]", "x"),
+    ("[url=a]one[/url] [url=b]two", "one two"),
+    ("one[/url] two", "one two"),
+    ("[url=a]x[/url] then [url=b", "x then [url=b"),
+    ("[url=a\nb]x[/url]", "x"),
+    ("[urls] [curl=a] stay", "[urls] [curl=a] stay"),
+])
+def test_each_link_tag_goes(markup, text):
+    assert _clean.strip_bbcode(markup) == text
+
+
+@pytest.mark.parametrize("unit", ["[url=x]", "[url=", "[url]", "[url=a]b[/url]"])
+def test_link_cleaning_time_is_linear(unit):
+    start = time.process_time()
+    _clean.strip_bbcode(unit * 50_000)
+    assert time.process_time() - start < 5  # quadratic: minutes
+
+
 def test_a_label_with_brackets_stays():
     assert _clean.strip_bbcode("[url=/v1]Part [1][/url] and [url=/v2]2[/url]") == "Part [1] and 2"
 
@@ -92,12 +114,29 @@ CALLS = {
     "<html><title>Just a moment...</title></html>",
     {"message": "blocked"},
     {"results": None, "more": False},
+    {"results": [], "more": True},
     [],
-], ids=["page", "message", "null", "list"])
+], ids=["page", "message", "null", "empty with more", "list"])
 def test_an_odd_answer_raises(answer, call, payload):
     answer(payload)
     with pytest.raises(ValueError):
         CALLS[call]()
+
+
+@pytest.mark.parametrize("entries", [pyvndb.iter_vns, pyvndb.iter_characters, pyvndb.iter_producers])
+def test_an_empty_page_in_the_middle_raises(monkeypatch, entries):
+    pages = [{"results": [{"id": "v1"}], "more": True}, {"results": [], "more": True}]
+    monkeypatch.setattr(transport, "post_query", lambda endpoint, body: pages.pop(0))
+    found = entries()
+    assert next(found).id == "v1"
+    with pytest.raises(ValueError):
+        next(found)
+
+
+def test_an_empty_last_page_ends_the_paging(monkeypatch):
+    pages = [{"results": [{"id": "v1"}], "more": True}, {"results": [], "more": False}]
+    monkeypatch.setattr(transport, "post_query", lambda endpoint, body: pages.pop(0))
+    assert [vn.id for vn in pyvndb.iter_vns()] == ["v1"]
 
 
 def test_records_without_an_id_raise(answer):
