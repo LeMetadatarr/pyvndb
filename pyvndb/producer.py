@@ -4,7 +4,7 @@ from __future__ import annotations
 from typing import Iterator, Optional
 
 from pyvndb import _query
-from pyvndb.models import Producer, QueryResult
+from pyvndb.models import NotFoundError, Producer, QueryResult
 
 #: Default field selection for a rich :class:`Producer`.
 DEFAULT_FIELDS = "id,name,original,aliases,lang,type,description"
@@ -17,15 +17,18 @@ def search(
     fields: str = DEFAULT_FIELDS,
     sort: str = "searchrank",
     reverse: bool = False,
+    count: bool = False,
 ) -> QueryResult:
     """Search producers by free-text term.
 
     Returns a :class:`~pyvndb.models.QueryResult` of
     :class:`~pyvndb.models.Producer`.
+    ``count=True`` asks VNDB for the total number of matches.
     """
     body = _query.build_body(
         filters=_query.search_filter(query), fields=fields,
         results=results, page=page, sort=sort, reverse=reverse,
+        **({"count": True} if count else {}),
     )
     return _query.run("producer", body, Producer.from_api)
 
@@ -55,7 +58,7 @@ def get_producer(prod_id: str, fields: str = DEFAULT_FIELDS) -> Producer:
     """
     result = query(filters=_query.id_filter(prod_id), fields=fields, results=1)
     if not result.results:
-        raise RuntimeError(f"Producer not found: {prod_id!r}")
+        raise NotFoundError(f"Producer not found: {prod_id!r}")
     return result.results[0]
 
 
@@ -63,7 +66,7 @@ def find_producer(prod_id: str, fields: str = DEFAULT_FIELDS) -> Optional[Produc
     """Like :func:`get_producer` but returns ``None`` instead of raising."""
     try:
         return get_producer(prod_id, fields=fields)
-    except RuntimeError:
+    except NotFoundError:
         return None
 
 

@@ -473,7 +473,8 @@ class TestTransport:
         transport.set_delay(0.0)
 
         assert transport.get_stats() == {"vn": 100}
-        fake_session.get.assert_called_once_with("https://api.vndb.org/kana/stats")
+        fake_session.get.assert_called_once_with("https://api.vndb.org/kana/stats",
+                                                 timeout=transport.TIMEOUT)
 
     def test_reset_session_forces_rebuild(self):
         transport._session = object()
