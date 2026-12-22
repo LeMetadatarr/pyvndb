@@ -4,7 +4,7 @@ from __future__ import annotations
 from typing import Iterator, Optional
 
 from pyvndb import _query
-from pyvndb.models import Character, QueryResult
+from pyvndb.models import NotFoundError, Character, QueryResult
 
 #: Default field selection for a rich :class:`Character`.
 DEFAULT_FIELDS = (
@@ -21,15 +21,18 @@ def search(
     fields: str = DEFAULT_FIELDS,
     sort: str = "searchrank",
     reverse: bool = False,
+    count: bool = False,
 ) -> QueryResult:
     """Search characters by free-text term.
 
     Returns a :class:`~pyvndb.models.QueryResult` of
     :class:`~pyvndb.models.Character`.
+    ``count=True`` asks VNDB for the total number of matches.
     """
     body = _query.build_body(
         filters=_query.search_filter(query), fields=fields,
         results=results, page=page, sort=sort, reverse=reverse,
+        **({"count": True} if count else {}),
     )
     return _query.run("character", body, Character.from_api)
 
@@ -59,7 +62,7 @@ def get_character(char_id: str, fields: str = DEFAULT_FIELDS) -> Character:
     """
     result = query(filters=_query.id_filter(char_id), fields=fields, results=1)
     if not result.results:
-        raise RuntimeError(f"Character not found: {char_id!r}")
+        raise NotFoundError(f"Character not found: {char_id!r}")
     return result.results[0]
 
 
@@ -67,7 +70,7 @@ def find_character(char_id: str, fields: str = DEFAULT_FIELDS) -> Optional[Chara
     """Like :func:`get_character` but returns ``None`` instead of raising."""
     try:
         return get_character(char_id, fields=fields)
-    except RuntimeError:
+    except NotFoundError:
         return None
 
 

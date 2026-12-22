@@ -8,7 +8,7 @@ from typing import List, Optional
 
 # VNDB descriptions use a small BBCode dialect: [b]..[/b], [i]..[/i],
 # [u]..[/u], [s]..[/s], [spoiler]..[/spoiler], and [url=..]label[/url].
-_URL_TAG = re.compile(r"\[url=[^\]]*\]([^\[]*)\[/url\]", re.I)
+_URL_TAG = re.compile(r"\[url=[^\]]*\](.*?)\[/url\]", re.I | re.S)
 _SIMPLE_TAG = re.compile(r"\[/?(?:b|i|u|s|spoiler|quote|code|raw)\]", re.I)
 
 

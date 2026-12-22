@@ -4,7 +4,7 @@ from __future__ import annotations
 from typing import Iterator, Optional
 
 from pyvndb import _query
-from pyvndb.models import QueryResult, VisualNovel
+from pyvndb.models import NotFoundError, QueryResult, VisualNovel
 
 #: Default field selection for a rich :class:`VisualNovel`.
 DEFAULT_FIELDS = (
@@ -22,15 +22,18 @@ def search(
     fields: str = DEFAULT_FIELDS,
     sort: str = "searchrank",
     reverse: bool = False,
+    count: bool = False,
 ) -> QueryResult:
     """Search visual novels by free-text term.
 
     Returns a :class:`~pyvndb.models.QueryResult` of
     :class:`~pyvndb.models.VisualNovel`.
+    ``count=True`` asks VNDB for the total number of matches.
     """
     body = _query.build_body(
         filters=_query.search_filter(query), fields=fields,
         results=results, page=page, sort=sort, reverse=reverse,
+        **({"count": True} if count else {}),
     )
     return _query.run("vn", body, VisualNovel.from_api)
 
@@ -60,7 +63,7 @@ def get_vn(vn_id: str, fields: str = DEFAULT_FIELDS) -> VisualNovel:
     """
     result = query(filters=_query.id_filter(vn_id), fields=fields, results=1)
     if not result.results:
-        raise RuntimeError(f"Visual novel not found: {vn_id!r}")
+        raise NotFoundError(f"Visual novel not found: {vn_id!r}")
     return result.results[0]
 
 
@@ -68,7 +71,7 @@ def find_vn(vn_id: str, fields: str = DEFAULT_FIELDS) -> Optional[VisualNovel]:
     """Like :func:`get_vn` but returns ``None`` instead of raising."""
     try:
         return get_vn(vn_id, fields=fields)
-    except RuntimeError:
+    except NotFoundError:
         return None
 
 
