@@ -5,10 +5,11 @@ that requires no API key for read access. Queries are POSTed as JSON bodies of
 the shape ``{"filters": [...], "fields": "a,b.c", "results": N}`` to per-entity
 endpoints (``/vn``, ``/character``, ``/producer``, ``/release``).
 
-This module handles a single shared HTTP session, polite rate limiting, and an
-optional ``curl-cffi`` browser-impersonation fallback for environments where
-plain ``requests`` is blocked. The org transport (``unblock_requests``
-``CloudflareSession``) is preferred when installed.
+This module handles a single shared HTTP session and polite rate limiting.
+The org transport (``unblock_requests`` ``CloudflareSession``) is preferred
+when installed for consistent TLS behaviour across the org client family.
+``curl-cffi`` is an optional fallback; plain ``requests`` is the baseline.
+The VNDB kana API is open — no bot-protection bypass is needed or performed.
 """
 from __future__ import annotations
 
@@ -28,12 +29,14 @@ _HEADERS = {
 
 _session: Optional[Any] = None
 _last_request: float = 0.0
-_min_delay: float = 0.5
+_min_delay: float = 10.0
 _force_requests: bool = False
+#: Seconds before a request without an answer fails. VNDB aborts a query after 3.
+TIMEOUT: float = 30.0
 
 
 def set_delay(seconds: float) -> None:
-    """Set the minimum delay between HTTP requests (default: 0.5 s)."""
+    """Set the minimum delay between HTTP requests (default: 10.0 s)."""
     global _min_delay
     _min_delay = max(0.0, seconds)
 
@@ -125,7 +128,7 @@ def post_query(endpoint: str, body: Dict[str, Any]) -> Dict[str, Any]:
     _throttle()
     session = get_session()
     url = f"{BASE_URL}/{endpoint.lstrip('/')}"
-    resp = session.post(url, data=_json.dumps(body))
+    resp = session.post(url, data=_json.dumps(body), timeout=TIMEOUT)
     resp.raise_for_status()
     return resp.json()
 
@@ -134,6 +137,9 @@ def get_stats() -> Dict[str, Any]:
     """GET ``/stats`` — global database entity counts. A cheap connectivity probe."""
     _throttle()
     session = get_session()
-    resp = session.get(f"{BASE_URL}/stats")
+    resp = session.get(f"{BASE_URL}/stats", timeout=TIMEOUT)
     resp.raise_for_status()
-    return resp.json()
+    stats = resp.json()
+    if not isinstance(stats, dict) or "vn" not in stats:
+        raise ValueError(f"/stats: not the database counts: {stats!r:.200}")
+    return stats

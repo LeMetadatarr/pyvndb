@@ -3,8 +3,8 @@
 VNDB (the Visual Novel Database) exposes a documented HTTPS JSON API at
 ``https://api.vndb.org/kana/`` requiring no API key for read access. This client
 covers the three core entities — visual novels, characters, and producers —
-returning typed dataclasses and ``ExternalIds.extra`` converters for the
-metadatarr pipeline.
+returning typed dataclasses, external-id converters, and Hugging Face dataset
+exporters.
 """
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ from pyvndb.models import (
     Character,
     Producer,
     QueryResult,
+    NotFoundError,
     Title,
     Tag,
     Trait,
@@ -70,6 +71,7 @@ __all__ = [
     "Character",
     "Producer",
     "QueryResult",
+    "NotFoundError",
     "Title",
     "Tag",
     "Trait",

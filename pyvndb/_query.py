@@ -52,12 +52,23 @@ def build_body(
 
 
 def run(endpoint: str, body: Dict[str, Any], parse: Callable[[dict], Any]) -> QueryResult:
-    """POST *body* to *endpoint* and parse the envelope into a QueryResult."""
+    """POST *body* to *endpoint* and parse the envelope into a QueryResult.
+
+    Raises:
+        ValueError: when the answer is not the kana envelope, so that an error
+            page or a changed API is never read as "no result".
+    """
     raw = transport.post_query(endpoint, body)
+    records = raw.get("results") if isinstance(raw, dict) else None
+    if (not isinstance(records, list) or not isinstance(raw.get("more"), bool)
+            or (raw["more"] and not records)
+            or not all(isinstance(r, dict) and r.get("id") for r in records)
+            or (body.get("count") and not isinstance(raw.get("count"), int))):
+        raise ValueError(f"/{endpoint}: not a kana result: {raw!r:.200}")
     return QueryResult(
-        results=[parse(r) for r in (raw.get("results") or [])],
-        more=bool(raw.get("more")),
-        count=int(raw.get("count") or 0),
+        results=[parse(r) for r in records],
+        more=raw["more"],
+        count=raw.get("count"),
     )
 
 
@@ -84,8 +95,6 @@ def iterate(
             page=page, sort=sort, reverse=reverse,
         )
         result = run(endpoint, body, parse)
-        if not result.results:
-            break
         for item in result.results:
             yield item
             yielded += 1

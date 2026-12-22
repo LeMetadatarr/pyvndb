@@ -1,80 +1,60 @@
 # pyvndb
+<!-- agent-hint
+covers: what pyvndb is, how to install it and one first request
+source: pyvndb/__init__.py, pyvndb/transport.py, pyproject.toml
+generated: no
+verify: python ../.github/scripts/check_examples.py
+see: docs/index.md
+-->
 
-Python client for the **VNDB** (Visual Novel Database) **kana** public JSON API
-at `https://api.vndb.org/kana/`. No API key is needed for read access. Covers
-the three core entities — visual novels, characters, and producers — returning
-typed dataclasses, with `ExternalIds.extra` converters for the metadatarr
-pipeline and Hugging Face dataset exporters.
+pyvndb is a Python client for the [kana API](https://api.vndb.org/kana) of VNDB, the Visual Novel Database. It reads visual novels, characters and producers, returns Python objects and writes them to JSONL or CSV files. It needs no API key.
+
+pyvndb does not log in, so it does not read or change user lists. It has no calls for releases or staff, it does not read the database dumps, and it downloads no images.
+
+You are responsible for the terms of [VNDB](https://vndb.org/d17).
+
+The API permits up to 200 requests in 5 minutes and 1 second of execution time in each minute, and it aborts a request that takes more than 3 seconds. pyvndb waits 10 seconds between requests.
 
 ## Install
 
+You need Python 3.11 or later. Install from a clone. The project `pyvndb` on PyPI is a package of another author, so `pip install pyvndb` does not install this library.
+
 ```bash
-pip install -e .            # editable, from a checkout
-pip install -e .[stealth]   # add curl-cffi browser impersonation
+git clone https://github.com/LeMetadatarr/pyvndb
+cd pyvndb
+uv venv
+source .venv/bin/activate
+uv pip install --prerelease=allow .
 ```
 
-Dependencies: `requests`, `unblock_requests`. The transport prefers the org
-`CloudflareSession`, then falls back to `curl-cffi`, then plain `requests`.
+## Quickstart
 
-## Usage
+The output comes from [synthetic responses](docs/fixtures/README.md).
 
 ```python
 import pyvndb
 
-pyvndb.set_delay(1.0)  # min seconds between requests
-
-# Search
-for vn in pyvndb.search_vn("Steins;Gate", results=5):
-    print(vn.id, vn.title, vn.year, vn.rating)
-
-# Fetch by id
-vn = pyvndb.get_vn("v2002")
-character = pyvndb.get_character("c6498")
-producer = pyvndb.get_producer("p42")
-
-# Raw filter query (nested-list filter language)
-hits = pyvndb.vn.query(
-    filters=["and", ["lang", "=", "en"], ["rating", ">=", "80"]],
-    sort="rating", reverse=True,
-)
-
-# Paginate automatically
-for c in pyvndb.characters_of_vn("v2002", max_items=50):
-    print(c.id, c.name)
-
-# metadatarr extra (canonical vndb_id anchor)
-extra = pyvndb.vn_to_extra(vn)
-
-# Dataset export (configs: vn / characters / producers)
-pyvndb.export_jsonl(list(pyvndb.iter_vns(filters=["lang", "=", "en"])), "vn.jsonl", "vn")
+vn = pyvndb.get_vn("v900001")
+print(vn.title, vn.year, vn.rating, vn.length_label)
+print(vn.developer_names, vn.url)
 ```
 
-## Entities
-
-| Entity | Endpoint | Module | id prefix |
-| --- | --- | --- | --- |
-| `VisualNovel` | `/vn` | `pyvndb.vn` | `v` |
-| `Character` | `/character` | `pyvndb.character` | `c` |
-| `Producer` | `/producer` | `pyvndb.producer` | `p` |
-
-## Docs
-
-See [`docs/`](docs/README.md): quickstart, entities, filters, pagination,
-metadatarr, dataset. Runnable scripts in [`examples/`](examples).
-
-## Bulk data
-
-The live API is rate-limited. For whole-catalog work, VNDB publishes downloadable
-database dumps at <https://vndb.org/d14>; see [`docs/dataset.md`](docs/dataset.md).
-
-## Tests
-
-```bash
-pytest                 # offline, fixture-backed
-pytest -m live         # one live smoke test against the API
+```text
+Example Story 2001 81.5 Long
+['Example Soft'] https://vndb.org/v900001
 ```
+
+## Documentation
+
+| Page | What you get there |
+| :--- | :--- |
+| [Documentation index](docs/index.md) | The reading order |
+| [Read entries](docs/client.md) | Calls, fields, errors, delay |
+| [Filters and pages](docs/filters.md) | Filters, sorting, paging |
+| [Export](docs/dataset.md) | JSONL, CSV and identifier dictionaries |
+
+The scripts in [examples/](examples/) reach the live service.
 
 ## License
 
-Apache-2.0. Database content is VNDB's under ODbL/CC terms (<https://vndb.org/d17>);
-this client stores metadata and image URLs only. See [`PROVENANCE.md`](PROVENANCE.md).
+The code is Apache-2.0.
