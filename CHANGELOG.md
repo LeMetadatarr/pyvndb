@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.4a1](https://github.com/LeMetadatarr/pyvndb/tree/0.0.4a1) (2026-12-22)
+
+[Full Changelog](https://github.com/LeMetadatarr/pyvndb/compare/0.0.3a1...0.0.4a1)
+
+**Merged pull requests:**
+
+- fix: count only when asked, time limit, link markup, odd answers raise [\#15](https://github.com/LeMetadatarr/pyvndb/pull/15) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.3a1](https://github.com/LeMetadatarr/pyvndb/tree/0.0.3a1) (2026-12-22)
 
 [Full Changelog](https://github.com/LeMetadatarr/pyvndb/compare/0.0.2a1...0.0.3a1)
