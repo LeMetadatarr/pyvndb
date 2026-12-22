@@ -36,7 +36,7 @@ A filter can hold another filter, to match a related entry: `["developer", "=", 
 | `pyvndb.vn.query`, `pyvndb.character.query`, `pyvndb.producer.query` | One page. They take `filters`, `results`, `page`, `fields`, `sort`, `reverse` |
 | `iter_vns`, `iter_characters`, `iter_producers` | Each match, page after page |
 
-`iter_*` reads 100 entries for each request (`per_page`) while the API reports more. `max_items=0` sets no limit.
+`iter_*` reads 100 entries for each request (`per_page`) while the API reports more. An empty page that reports more entries raises `ValueError`. `max_items=0` sets no limit.
 
 ## Total count
 
