@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.5a1](https://github.com/LeMetadatarr/pyvndb/tree/0.0.5a1) (2026-12-22)
+
+[Full Changelog](https://github.com/LeMetadatarr/pyvndb/compare/0.0.4a2...0.0.5a1)
+
+**Merged pull requests:**
+
+- fix: raise on an empty page with more entries, remove each link tag [\#19](https://github.com/LeMetadatarr/pyvndb/pull/19) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.4a2](https://github.com/LeMetadatarr/pyvndb/tree/0.0.4a2) (2026-12-22)
 
 [Full Changelog](https://github.com/LeMetadatarr/pyvndb/compare/0.0.4a1...0.0.4a2)
