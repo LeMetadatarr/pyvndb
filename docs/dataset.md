@@ -1,57 +1,54 @@
-# Dataset
+# Export
+<!-- agent-hint
+covers: JSONL and CSV export and identifier dictionaries
+source: pyvndb/dataset.py, pyvndb/ids.py
+generated: no
+verify: python ../.github/scripts/check_examples.py
+see: index.md
+-->
 
-VNDB is a heavily-curated visual-novel catalog whose stable prefixed ids make it a natural join key for a Hugging Face publishable VN catalog.
-`pyvndb.dataset` flattens parsed records into one row each and writes JSONL / CSV.
+This page writes entries to a file, one row for each entry. The example uses a [synthetic response](fixtures/README.md).
 
-**Metadata only**: no media files are fetched or stored. Rows carry text fields and image URLs.
-
-## Three configs
-
-The dataset mirrors the three entities, one config each:
-
-| Config | Source | Row builder |
-| --- | --- | --- |
-| `vn` | `iter_vns` | `vn_to_row` |
-| `characters` | `iter_characters` / `characters_of_vn` | `character_to_row` |
-| `producers` | `iter_producers` | `producer_to_row` |
+## Example
 
 ```python
 import pyvndb
 
-vns = list(pyvndb.iter_vns(filters=["lang", "=", "en"], max_items=1000))
-pyvndb.export_jsonl(vns, "vn.jsonl", "vn")
-pyvndb.export_csv(vns, "vn.csv", "vn")
+vns = list(pyvndb.iter_vns(max_items=5))
+print(pyvndb.export_csv(vns, "vn.csv", "vn"))
+with open("vn.csv", encoding="utf-8") as rows:
+    print(rows.read().splitlines()[1])
 
-chars = list(pyvndb.iter_characters(filters=["role", "=", "main"], max_items=1000))
-pyvndb.export_jsonl(chars, "characters.jsonl", "characters")
-
-prods = list(pyvndb.iter_producers(filters=["type", "=", "co"], max_items=1000))
-pyvndb.export_jsonl(prods, "producers.jsonl", "producers")
+print(pyvndb.vn_to_extra(vns[0])["vndb_developers"])
+print(pyvndb.id_from_url("https://vndb.org/v900001#main"), pyvndb.id_kind("c900001"))
 ```
 
-`export_jsonl(items, path, config)` and `export_csv(items, path, config)` both return the row count.
-List fields are `|`-joined so CSV stays flat.
-JSONL keeps the same string form, so the two outputs are row-identical.
+```text
+1
+v900001,Example Story,,ja,2001-04-28,2001,Finished,Long,,81.5,,en|ja,win,Example Soft,Example Tag,,https://vndb.org/v900001
+["Example Soft"]
+v900001 character
+```
 
-## Columns
+## Export
 
-- **vn**: `id`, `title`, `alttitle`, `olang`, `released`, `year`, `devstatus`,
-  `length`, `length_minutes`, `rating`, `votecount`, `languages`, `platforms`,
-  `developers`, `tags`, `image_url`, `url`.
-- **characters**: `id`, `name`, `original`, `apparent_sex`, `real_sex`,
-  `blood_type`, `height`, `weight`, `bust`, `waist`, `hips`, `cup`, `age`,
-  `aliases`, `vns`, `traits`, `image_url`, `url`.
-- **producers**: `id`, `name`, `original`, `lang`, `type`, `type_label`,
-  `aliases`, `url`.
+`export_jsonl(items, path, config)` and `export_csv(items, path, config)` return the number of rows. They replace the file. `config` is `vn`, `characters` or `producers`, and another value raises `ValueError`. `to_row(entry, config)` gives one row.
 
-## Bulk alternative: database dumps
+Lists are joined with `|`. The rows hold no `description`, and `tags` and `traits` include spoilers.
 
-The live API is rate-limited (about 200 requests per 5 minutes).
-For a full mirror, VNDB publishes **database dumps** instead: a daily full PostgreSQL dump and lighter per-entity exports (votes, tags, traits) at [vndb.org/d14](https://vndb.org/d14).
+| Config | Columns |
+| :--- | :--- |
+| `vn` | `id`, `title`, `alttitle`, `olang`, `released`, `year`, `devstatus`, `length`, `length_minutes`, `rating`, `votecount`, `languages`, `platforms`, `developers`, `tags`, `image_url`, `url` |
+| `characters` | `id`, `name`, `original`, `apparent_sex`, `real_sex`, `blood_type`, `height`, `weight`, `bust`, `waist`, `hips`, `cup`, `age`, `aliases`, `vns`, `traits`, `image_url`, `url` |
+| `producers` | `id`, `name`, `original`, `lang`, `type`, `type_label`, `aliases`, `url` |
 
-Load a dump into Postgres for bulk ingestion, then reuse this module's row builders (`vn_to_row`, `character_to_row`, `producer_to_row`) to reshape records into the same JSONL/CSV layout.
-The API client is the right tool for incremental updates and targeted lookups.
-The dumps are the right tool for whole-catalog exports.
+For the whole catalogue, VNDB publishes [database dumps](https://vndb.org/d14). pyvndb does not read them.
+
+## Identifiers
+
+`vn_to_extra`, `character_to_extra` and `producer_to_extra` give a flat dictionary of strings. Each has `vndb_id` and `vndb_url`, and the other keys start with `vndb_`. Empty values are left out, and lists are JSON arrays in a string. A visual novel keeps at most 20 developers and 30 tags, and a character at most 30 traits.
+
+`id_from_url` reads an identifier from a `vndb.org` address. `id_kind` names the type of an identifier: `vn`, `character`, `producer`, `release` or `staff`.
 
 ---
-[← External IDs](external_ids.md) · [Home](README.md)
+[← Filters and pages](filters.md) · [Home](index.md)

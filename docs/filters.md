@@ -1,54 +1,46 @@
-# Filters
+# Filters and pages
+<!-- agent-hint
+covers: filter expressions, sorting, paging and the total count
+source: pyvndb/_query.py, pyvndb/vn.py
+generated: no
+verify: python ../.github/scripts/check_examples.py
+see: dataset.md
+-->
 
-The kana API expresses queries as nested-list filter expressions in the POST body.
-pyvndb passes these through verbatim with the `filters` argument of each module's `query` / `iter_*` function.
+The API takes a filter as nested lists. pyvndb sends them as you write them. The [API reference](https://api.vndb.org/kana) lists the filters and sort fields of each entry type.
 
-## Predicates
+## Example
 
-A simple predicate is `[field, operator, value]`:
-
-```python
-["search", "=", "Steins;Gate"]      # free-text search
-["id", "=", "v2002"]                 # exact id
-["released", ">=", "2015-01-01"]     # date comparison
-["rating", ">=", "80"]               # numeric, as string
-["lang", "=", "en"]                  # has an English release
-```
-
-`pyvndb` ships two convenience builders, used internally and re-usable: `pyvndb._query.search_filter(term)` and `pyvndb._query.id_filter(id)`.
-
-## Compound filters
-
-Combine predicates with `and` / `or` as the first element:
+A predicate is `[field, operator, value]`. `and` and `or` join predicates.
 
 ```python
-filters = [
-    "and",
-    ["lang", "=", "en"],
-    ["released", ">=", "2015-01-01"],
-    ["rating", ">=", "80"],
-]
-result = pyvndb.vn.query(filters=filters, sort="rating", reverse=True)
+import pyvndb
+
+filters = ["and", ["lang", "=", "en"], ["released", ">=", "2000-01-01"]]
+for vn in pyvndb.iter_vns(filters=filters, sort="rating", reverse=True, max_items=5):
+    print(vn.id, vn.title)
 ```
 
-## Cross-entity references
-
-Some filters take a *nested filter* as their value, to match a related entity:
-
-```python
-# VNs developed by producer p42
-["developer", "=", ["id", "=", "p42"]]
-
-# Characters appearing in VN v2002
-["vn", "=", ["id", "=", "v2002"]]   # used by characters_of_vn()
+```text
+v900001 Example Story
 ```
 
-## Sorting
+The output comes from a [synthetic response](fixtures/README.md).
 
-Pass `sort=` (an endpoint-specific field, for example `searchrank`, `rating`, `released`, `title`) and `reverse=True` for descending order.
-The default `searchrank` orders by relevance for `search_*`.
+A filter can hold another filter, to match a related entry: `["developer", "=", ["id", "=", "p1"]]`.
 
-See the upstream filter reference at [api.vndb.org/kana](https://api.vndb.org/kana) for the full per-endpoint field and operator lists.
+## Calls with filters
+
+| Call | Use |
+| :--- | :--- |
+| `pyvndb.vn.query`, `pyvndb.character.query`, `pyvndb.producer.query` | One page. They take `filters`, `results`, `page`, `fields`, `sort`, `reverse` |
+| `iter_vns`, `iter_characters`, `iter_producers` | Each match, page after page |
+
+`iter_*` reads 100 entries for each request (`per_page`) while the API reports more. `max_items=0` sets no limit.
+
+## Total count
+
+The API sends the total only on request. Pass `count=True` to a `query` call, then read `count`. The `search_*` calls cannot ask for it, and their `count` is 0 also when there are results ([issue 11](https://github.com/LeMetadatarr/pyvndb/issues/11)). Use `len(result)` and `result.more` there.
 
 ---
-[← Entities](entities.md) · [Home](README.md) · [Pagination →](pagination.md)
+[← Read entries](client.md) · [Home](index.md) · [Next →](dataset.md)
