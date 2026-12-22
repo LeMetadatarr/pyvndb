@@ -60,7 +60,7 @@ Each object has `id`, `url` and `as_dict`.
 
 ## No entry and errors
 
-An empty result means that the API found no match. A server error raises an exception, also from the `find_*` calls. An identifier of another type, such as `find_vn("c1")`, raises `requests.HTTPError` with status 400. A blank search query is not empty: it matches every entry.
+An empty result means that the API found no match. An empty page that reports more entries raises `ValueError`. A server error raises an exception, also from the `find_*` calls. An identifier of another type, such as `find_vn("c1")`, raises `requests.HTTPError` with status 400. A blank search query is not empty: it matches every entry.
 
 ```python
 import pyvndb
