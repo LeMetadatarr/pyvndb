@@ -457,17 +457,22 @@ class Producer:
         )
 
 
+class NotFoundError(RuntimeError):
+    """No entry has the id that was asked for."""
+
+
 @dataclass
 class QueryResult:
     """A page of query results with VNDB pagination metadata.
 
     Wraps the ``{"results": [...], "more": bool, "count": int}`` envelope the
-    kana API returns. Iterable over its parsed records.
+    kana API returns. Iterable over its parsed records. ``count`` is the total
+    number of matches, or ``None`` when the query did not ask for it.
     """
 
     results: list = field(default_factory=list)
     more: bool = False
-    count: int = 0
+    count: Optional[int] = None
 
     def __iter__(self):
         return iter(self.results)

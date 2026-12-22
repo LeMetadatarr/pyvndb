@@ -31,6 +31,8 @@ _session: Optional[Any] = None
 _last_request: float = 0.0
 _min_delay: float = 10.0
 _force_requests: bool = False
+#: Seconds before a request without an answer fails. VNDB aborts a query after 3.
+TIMEOUT: float = 30.0
 
 
 def set_delay(seconds: float) -> None:
@@ -126,7 +128,7 @@ def post_query(endpoint: str, body: Dict[str, Any]) -> Dict[str, Any]:
     _throttle()
     session = get_session()
     url = f"{BASE_URL}/{endpoint.lstrip('/')}"
-    resp = session.post(url, data=_json.dumps(body))
+    resp = session.post(url, data=_json.dumps(body), timeout=TIMEOUT)
     resp.raise_for_status()
     return resp.json()
 
@@ -135,6 +137,9 @@ def get_stats() -> Dict[str, Any]:
     """GET ``/stats`` — global database entity counts. A cheap connectivity probe."""
     _throttle()
     session = get_session()
-    resp = session.get(f"{BASE_URL}/stats")
+    resp = session.get(f"{BASE_URL}/stats", timeout=TIMEOUT)
     resp.raise_for_status()
-    return resp.json()
+    stats = resp.json()
+    if not isinstance(stats, dict) or "vn" not in stats:
+        raise ValueError(f"/stats: not the database counts: {stats!r:.200}")
+    return stats
