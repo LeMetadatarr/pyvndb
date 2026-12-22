@@ -1,0 +1,187 @@
+[
+ {
+  "url": "https://api.vndb.org/kana/vn",
+  "query": "{\"fields\": \"id,title,alttitle,titles.lang,titles.title,titles.official,aliases,olang,released,devstatus,languages,platforms,length,length_minutes,rating,votecount,description,image.url,tags.id,tags.name,tags.rating,tags.spoiler,developers.id,developers.name\", \"results\": 1, \"page\": 1, \"filters\": [\"id\", \"=\", \"v900001\"]}",
+  "status": 200,
+  "body": {
+   "results": [
+    {
+     "id": "v900001",
+     "title": "Example Story",
+     "released": "2001-04-28",
+     "rating": 81.5,
+     "length": 4,
+     "devstatus": 0,
+     "olang": "ja",
+     "languages": [
+      "en",
+      "ja"
+     ],
+     "platforms": [
+      "win"
+     ],
+     "description": "A [b]sample[/b] story.",
+     "developers": [
+      {
+       "id": "p900001",
+       "name": "Example Soft"
+      }
+     ],
+     "tags": [
+      {
+       "id": "g900001",
+       "name": "Example Tag",
+       "rating": 2.5,
+       "spoiler": 0
+      }
+     ]
+    }
+   ],
+   "more": false
+  }
+ },
+ {
+  "url": "https://api.vndb.org/kana/vn",
+  "query": "{\"fields\": \"id,title,alttitle,titles.lang,titles.title,titles.official,aliases,olang,released,devstatus,languages,platforms,length,length_minutes,rating,votecount,description,image.url,tags.id,tags.name,tags.rating,tags.spoiler,developers.id,developers.name\", \"results\": 1, \"page\": 1, \"filters\": [\"id\", \"=\", \"v900009\"]}",
+  "status": 200,
+  "body": {
+   "results": [],
+   "more": false
+  }
+ },
+ {
+  "url": "https://api.vndb.org/kana/character",
+  "query": "{\"fields\": \"id,name,original,aliases,description,sex,blood_type,height,weight,bust,waist,hips,cup,age,birthday,image.url,vns.id,vns.title,vns.role,traits.id,traits.name,traits.spoiler\", \"results\": 10, \"page\": 1, \"filters\": [\"search\", \"=\", \"example\"], \"sort\": \"searchrank\"}",
+  "status": 200,
+  "body": {
+   "results": [
+    {
+     "id": "c900001",
+     "name": "Example Hero",
+     "sex": [
+      "f",
+      "f"
+     ],
+     "vns": [
+      {
+       "id": "v900001",
+       "title": "Example Story",
+       "role": "main"
+      }
+     ],
+     "traits": [
+      {
+       "id": "i900001",
+       "name": "Calm",
+       "spoiler": 0
+      },
+      {
+       "id": "i900002",
+       "name": "Secret Heir",
+       "spoiler": 2
+      }
+     ]
+    }
+   ],
+   "more": false
+  }
+ },
+ {
+  "url": "https://api.vndb.org/kana/producer",
+  "query": "{\"fields\": \"id,name,original,aliases,lang,type,description\", \"results\": 1, \"page\": 1, \"filters\": [\"id\", \"=\", \"p900001\"]}",
+  "status": 200,
+  "body": {
+   "results": [
+    {
+     "id": "p900001",
+     "name": "Example Soft",
+     "lang": "ja",
+     "type": "co"
+    }
+   ],
+   "more": false
+  }
+ },
+ {
+  "url": "https://api.vndb.org/kana/vn",
+  "query": "{\"fields\": \"id,title,alttitle,titles.lang,titles.title,titles.official,aliases,olang,released,devstatus,languages,platforms,length,length_minutes,rating,votecount,description,image.url,tags.id,tags.name,tags.rating,tags.spoiler,developers.id,developers.name\", \"results\": 100, \"page\": 1}",
+  "status": 200,
+  "body": {
+   "results": [
+    {
+     "id": "v900001",
+     "title": "Example Story",
+     "released": "2001-04-28",
+     "rating": 81.5,
+     "length": 4,
+     "devstatus": 0,
+     "olang": "ja",
+     "languages": [
+      "en",
+      "ja"
+     ],
+     "platforms": [
+      "win"
+     ],
+     "description": "A [b]sample[/b] story.",
+     "developers": [
+      {
+       "id": "p900001",
+       "name": "Example Soft"
+      }
+     ],
+     "tags": [
+      {
+       "id": "g900001",
+       "name": "Example Tag",
+       "rating": 2.5,
+       "spoiler": 0
+      }
+     ]
+    }
+   ],
+   "more": false
+  }
+ },
+ {
+  "url": "https://api.vndb.org/kana/vn",
+  "query": "{\"fields\": \"id,title,alttitle,titles.lang,titles.title,titles.official,aliases,olang,released,devstatus,languages,platforms,length,length_minutes,rating,votecount,description,image.url,tags.id,tags.name,tags.rating,tags.spoiler,developers.id,developers.name\", \"results\": 100, \"page\": 1, \"filters\": [\"and\", [\"lang\", \"=\", \"en\"], [\"released\", \">=\", \"2000-01-01\"]], \"sort\": \"rating\", \"reverse\": true}",
+  "status": 200,
+  "body": {
+   "results": [
+    {
+     "id": "v900001",
+     "title": "Example Story",
+     "released": "2001-04-28",
+     "rating": 81.5,
+     "length": 4,
+     "devstatus": 0,
+     "olang": "ja",
+     "languages": [
+      "en",
+      "ja"
+     ],
+     "platforms": [
+      "win"
+     ],
+     "description": "A [b]sample[/b] story.",
+     "developers": [
+      {
+       "id": "p900001",
+       "name": "Example Soft"
+      }
+     ],
+     "tags": [
+      {
+       "id": "g900001",
+       "name": "Example Tag",
+       "rating": 2.5,
+       "spoiler": 0
+      }
+     ]
+    }
+   ],
+   "more": false
+  }
+ }
+]
