@@ -17,7 +17,7 @@ The API permits up to 200 requests in 5 minutes and 1 second of execution time i
 
 ## Install
 
-You need Python 3.11 or later. Install from a clone, because `pyvndb` is not on PyPI.
+You need Python 3.11 or later. Install from a clone. The project `pyvndb` on PyPI is a package of another author, so `pip install pyvndb` does not install this library.
 
 ```bash
 git clone https://github.com/LeMetadatarr/pyvndb

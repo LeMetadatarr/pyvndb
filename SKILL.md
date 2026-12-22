@@ -6,7 +6,7 @@ description: Look up visual novels, their characters and their developers in VND
 
 ## Install
 
-`pyvndb` is not on PyPI. Install from a clone, with Python 3.11 or later.
+Install from a clone, with Python 3.11 or later. The project `pyvndb` on PyPI is a package of another author.
 
 ```bash
 git clone https://github.com/LeMetadatarr/pyvndb
